@@ -1,0 +1,4 @@
+{
+  "name": "personal-brand-portfolio",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
