@@ -98,10 +98,8 @@ export default function NavLike({ scrolled }: { scrolled: boolean }) {
       add(combo, true);
       return;
     }
-    if (!liked) {
-      add(1, false);
-    }
-    // 已点赞后再次单击：不可取消，什么都不做
+    // 单击始终 +1（永不减少，也不可取消）
+    add(1, false);
   };
 
   return (
