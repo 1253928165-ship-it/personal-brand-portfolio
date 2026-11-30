@@ -8,3 +8,6 @@ coverage/
 !.env.example
 
 .vercel
+
+aliyun/fc/node_modules/
+aliyun/fc-function.zip
