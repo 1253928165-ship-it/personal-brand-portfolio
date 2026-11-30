@@ -2,7 +2,6 @@ import { motion } from "motion/react";
 import { Mail } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import ShapeGrid from "./ShapeGrid";
-import VisitCounter from "./VisitCounter";
 
 function DouyinIcon({ size = 24 }: { size?: number }) {
   return (
@@ -126,8 +125,6 @@ export default function Footer() {
             value="1253928165@qq.com"
           />
         </div>
-
-        <VisitCounter />
 
         <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold">

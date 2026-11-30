@@ -6,7 +6,6 @@
 import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useCallback, type MouseEvent } from "react";
-import NavLike from "./NavLike";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,7 +71,6 @@ export default function Navbar() {
           >
             谢泓飞的人生空间
           </a>
-          <NavLike scrolled={scrolled} />
         </div>
 
         <div className="hidden md:flex items-center gap-3">
