@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import ShapeGrid from "./ShapeGrid";
 
 const articles = [
   {
@@ -99,7 +100,7 @@ function ArticleCard({
         <motion.h3
           className="text-xl font-bold leading-snug line-clamp-2 px-1 pb-1"
           animate={{
-            color: hovered ? "#c2410c" : "#111827",
+            color: hovered ? "#fbbf24" : "#ffffff",
             textShadow: hovered ? titleGlowActive : "0 0 0 transparent",
           }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -113,8 +114,11 @@ function ArticleCard({
 
 export default function Articles() {
   return (
-    <section id="articles" className="py-32 bg-gray-50 overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="articles" className="py-32 relative overflow-hidden">
+      <div className="absolute inset-0">
+        <ShapeGrid shape="dot" cellSize={64} />
+      </div>
+      <div className="relative z-10 container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -123,8 +127,8 @@ export default function Articles() {
           className="flex flex-col md:flex-row justify-between items-end mb-16 space-y-4"
         >
           <div>
-            <p className="text-gray-400 uppercase tracking-widest text-xs font-bold mb-4">Latest Insights</p>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-gray-900 leading-none">
+            <p className="text-white/40 uppercase tracking-widest text-xs font-bold mb-4">Latest Insights</p>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white leading-none">
               我的文章
             </h2>
           </div>
@@ -132,17 +136,17 @@ export default function Articles() {
             href="https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzIwODUxMTY0NQ==&action=getalbum&album_id=3984767810412101641#wechat_redirect"
             target="_blank"
             rel="noopener noreferrer"
-            className="self-start text-lg font-bold tracking-widest flex items-center space-x-2 pb-2 border-b-2 border-gray-900 group cursor-pointer"
+            className="self-start text-lg font-bold tracking-widest flex items-center space-x-2 pb-2 border-b-2 border-white/60 group cursor-pointer"
           >
             <motion.span
               whileHover={{
                 y: -4,
                 fontWeight: 900,
-                color: "#000000",
-                textShadow: "0 0 10px rgba(0,0,0,0.5), 0 0 25px rgba(0,0,0,0.35), 0 0 50px rgba(0,0,0,0.2), 0 0 80px rgba(0,0,0,0.1)",
+                color: "#ffffff",
+                textShadow: "0 0 10px rgba(255,255,255,0.5), 0 0 25px rgba(255,255,255,0.35), 0 0 50px rgba(255,255,255,0.2), 0 0 80px rgba(255,255,255,0.1)",
               }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="text-gray-900 font-bold"
+              className="text-white font-bold"
             >
               公众号：一泓清泉
             </motion.span>

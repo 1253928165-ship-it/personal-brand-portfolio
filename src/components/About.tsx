@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useState } from "react";
+import ShapeGrid from "./ShapeGrid";
 
 const milestones = [
   {
@@ -170,12 +171,10 @@ function MilestoneItem({
 export default function About() {
   return (
     <section id="about" className="py-32 relative overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-fixed"
-        style={{ backgroundImage: "url('/bg-about.png')" }}
-      />
-      <div className="absolute inset-0 bg-black/10" />
-      <div className="relative container mx-auto px-6">
+      <div className="absolute inset-0">
+        <ShapeGrid shape="dot" cellSize={64} />
+      </div>
+      <div className="relative z-10 container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
 import { Mail } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import ShapeGrid from "./ShapeGrid";
+import VisitCounter from "./VisitCounter";
 
 function DouyinIcon({ size = 24 }: { size?: number }) {
   return (
@@ -79,8 +81,11 @@ function ContactCard({
 
 export default function Footer() {
   return (
-    <footer id="contact" className="py-28 bg-gray-900 text-white">
-      <div className="container mx-auto px-6">
+    <footer id="contact" className="relative py-28 text-white overflow-hidden">
+      <div className="absolute inset-0">
+        <ShapeGrid shape="dot" cellSize={64} />
+      </div>
+      <div className="relative z-10 container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -121,6 +126,8 @@ export default function Footer() {
             value="1253928165@qq.com"
           />
         </div>
+
+        <VisitCounter />
 
         <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-white/20 text-[10px] uppercase tracking-widest font-bold">

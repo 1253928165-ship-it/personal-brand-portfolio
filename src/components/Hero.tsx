@@ -1,5 +1,54 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Galaxy from "./Galaxy";
+import TechText from "./TechText";
+
+// 拼色：每个字一个亮色
+const TITLE = "我是谢泓飞";
+const TITLE_COLORS = ["#FFFFFF", "#FFFFFF", "#E5CB86", "#E5CB86", "#E5CB86"];
+
+function TitleChar({
+  text,
+  color,
+  fontSize,
+  reveal,
+}: {
+  text: string;
+  color: string;
+  fontSize: number;
+  reveal: "area" | "none";
+}) {
+  return (
+    <TechText
+      text={text}
+      fontWeight={600}
+      fontSize={fontSize}
+      reveal={reveal}
+      dashLength={4}
+      dashGap={2}
+      specks={0}
+      intro="assemble"
+      introDuration={1.4}
+      clickKick
+      guides={false}
+      fontFamily=""
+      letterSpacing={-0.05}
+      accentColor={color}
+      reach={270}
+      softness={0.85}
+      lineStyle="solid"
+      strokeWidth={1.75}
+      speed={1.1}
+      bounce={0.55}
+      selection
+      labels={false}
+      color={color}
+      align="center"
+      draggable={false}
+      sweep
+    />
+  );
+}
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -8,9 +57,21 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
+  const [titleSize, setTitleSize] = useState(() =>
+    Math.min(150, Math.max(56, Math.round(window.innerWidth * 0.16)))
+  );
+
+  useEffect(() => {
+    const onResize = () =>
+      setTitleSize(Math.min(150, Math.max(56, Math.round(window.innerWidth * 0.16))));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 1.05]);
   const y = useTransform(scrollYProgress, [0, 0.5], [0, 80]);
+
   return (
     <section
       id="home"
@@ -18,10 +79,26 @@ export default function Hero() {
       className="relative h-screen w-full flex items-start overflow-hidden bg-black"
     >
       <motion.div style={{ scale, opacity }} className="absolute inset-0">
-        <img
-          src="/bg-hero.png"
-          alt=""
-          className="w-full h-full object-cover"
+        <Galaxy
+          density={1.3}
+          glowIntensity={0.32}
+          flareIntensity={1.55}
+          starSpeed={1.45}
+          mouseRepulsion
+          clickWarp
+          starColors={["#ffffff", "#ffd9a3", "#a8c8ff"]}
+          hueShift={140}
+          saturation={0}
+          starSize={1}
+          twinkleIntensity={0.13}
+          speed={1}
+          rotationSpeed={0.06}
+          layers={6}
+          direction="forward"
+          repulsionStrength={3.7}
+          mouseInteraction
+          intro
+          lightMode={false}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/85" />
       </motion.div>
@@ -31,25 +108,20 @@ export default function Hero() {
           <motion.h1
             initial={{ filter: "blur(8px)", opacity: 0, y: 40 }}
             animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-            className="text-amber-400 text-8xl md:text-[11rem] font-semibold leading-[1.12] tracking-[-0.02em] cursor-default select-none"
-            whileHover={{
-              textShadow: [
-                "0 0 7px rgba(251,191,36,0.5)",
-                "0 0 14px rgba(245,158,11,0.6)",
-                "0 0 28px rgba(245,158,11,0.5)",
-                "0 0 50px rgba(249,115,22,0.35)",
-                "0 0 80px rgba(249,115,22,0.2)",
-                "0 0 100px rgba(234,88,12,0.12)",
-              ].join(", "),
-              scale: 1.02,
-            }}
-            transition={{
-              default: { duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.35 },
-              scale: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-              textShadow: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-            }}
+            transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+            className="flex w-full items-center justify-center cursor-default select-none"
+            style={{ height: titleSize * 1.3 }}
           >
-            我是谢泓飞
+            {TITLE.split("").map((ch, i) => (
+              <div key={i} style={{ width: titleSize * 1.02, height: titleSize * 1.3 }}>
+                <TitleChar
+                  text={ch}
+                  color={TITLE_COLORS[i]}
+                  fontSize={titleSize}
+                  reveal={i < 2 ? "none" : "area"}
+                />
+              </div>
+            ))}
           </motion.h1>
 
           <motion.p

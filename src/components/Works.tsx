@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import ShapeGrid from "./ShapeGrid";
 
 const lifeMoments = [
   { title: "这一刻", image: "/life-1.jpg" },
@@ -98,8 +99,11 @@ export default function Works() {
   };
 
   return (
-    <section id="works" className="py-32 bg-white overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="works" className="py-32 relative overflow-hidden">
+      <div className="absolute inset-0">
+        <ShapeGrid shape="dot" cellSize={64} />
+      </div>
+      <div className="relative z-10 container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -107,12 +111,12 @@ export default function Works() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-16"
         >
-          <p className="text-gray-400 uppercase tracking-widest text-xs font-bold mb-4">My Life</p>
+          <p className="text-white/40 uppercase tracking-widest text-xs font-bold mb-4">My Life</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between space-y-6 lg:space-y-0">
-            <h2 className="text-5xl md:text-8xl font-bold tracking-tighter text-gray-900 leading-none">
+            <h2 className="text-5xl md:text-8xl font-bold tracking-tighter text-white leading-none">
               我的生活
             </h2>
-            <p className="max-w-md text-gray-500 text-lg leading-relaxed">
+            <p className="max-w-md text-white/50 text-lg leading-relaxed">
               旅途、音乐、日常——每一个真实的瞬间，组成了现在的我。
             </p>
           </div>
@@ -131,17 +135,17 @@ export default function Works() {
 
           <button
             onClick={() => scroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-xl hover:scale-105 disabled:opacity-0 disabled:pointer-events-none -translate-x-4"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300 hover:shadow-xl hover:scale-105 disabled:opacity-0 disabled:pointer-events-none -translate-x-4"
             disabled={!canScrollLeft}
           >
-            <ChevronLeft size={20} className="text-gray-700" />
+            <ChevronLeft size={20} className="text-white" />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-xl hover:scale-105 disabled:opacity-0 disabled:pointer-events-none translate-x-4"
+            className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-300 hover:shadow-xl hover:scale-105 disabled:opacity-0 disabled:pointer-events-none translate-x-4"
             disabled={!canScrollRight}
           >
-            <ChevronRight size={20} className="text-gray-700" />
+            <ChevronRight size={20} className="text-white" />
           </button>
         </div>
       </div>

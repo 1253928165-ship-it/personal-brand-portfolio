@@ -6,6 +6,7 @@
 import { motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useCallback, type MouseEvent } from "react";
+import NavLike from "./NavLike";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,15 +62,18 @@ export default function Navbar() {
             : "bg-transparent border-transparent w-full max-w-7xl"
         }`}
       >
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, "home")}
-          className={`text-2xl font-bold tracking-tighter cursor-pointer ${
-            scrolled ? "text-gray-900" : "text-white"
-          }`}
-        >
-          谢泓飞的人生空间
-        </a>
+        <div className="flex items-center gap-1">
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, "home")}
+            className={`text-2xl font-bold tracking-tighter cursor-pointer ${
+              scrolled ? "text-gray-900" : "text-white"
+            }`}
+          >
+            谢泓飞的人生空间
+          </a>
+          <NavLike scrolled={scrolled} />
+        </div>
 
         <div className="hidden md:flex items-center gap-3">
           {navLinks.map((link) => (
