@@ -1,0 +1,13 @@
+{
+  "name": "xiehongfei-counters",
+  "private": true,
+  "version": "1.0.0",
+  "description": "阿里云函数计算 Web 函数：点赞数与访问数（数据存 OSS）",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ali-oss": "^6.21.0"
+  }
+}

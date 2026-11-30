@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import Counter from "./Counter";
+import { apiUrl } from "../lib/api";
 
 // 每次打开页面只请求一次；StrictMode 重复挂载时复用同一个 Promise，避免重复计数
 let pending: Promise<number> | null = null;
 
 async function fetchVisits(): Promise<number> {
   try {
-    const res = await fetch("/api/visits", { cache: "no-store" });
+    const res = await fetch(apiUrl("/api/visits"), { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
     if (typeof data?.count === "number") return data.count;

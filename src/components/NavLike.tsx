@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import PulseHeart from "./PulseHeart";
+import { apiUrl } from "../lib/api";
 
 const KEY_LIKED = "nav-liked";
 const KEY_COUNT = "nav-likes";
@@ -26,7 +27,7 @@ export default function NavLike({ scrolled }: { scrolled: boolean }) {
 
   useEffect(() => {
     let alive = true;
-    fetch("/api/likes")
+    fetch(apiUrl("/api/likes"))
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data: { count?: number }) => {
         if (!alive) return;
@@ -64,7 +65,7 @@ export default function NavLike({ scrolled }: { scrolled: boolean }) {
     });
 
     // 服务端累加，成功后以服务端总数校准
-    fetch("/api/likes", {
+    fetch(apiUrl("/api/likes"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ amount: n }),
