@@ -6,6 +6,8 @@
 //   OSS_BUCKET=你的 bucket 名
 //   OSS_ACCESS_KEY_ID=...
 //   OSS_ACCESS_KEY_SECRET=...
+//   OSS_INTERNAL=true                  （可选：函数与 Bucket 同地域时走内网，省流量）
+//   OSS_ENDPOINT=oss-cn-hangzhou.aliyuncs.com （可选：手动指定 endpoint）
 //   DATA_KEY=site-data/counters.json   （可选，默认就是这个）
 //   ALLOW_ORIGIN=https://xiehongfei.me （可选，默认 *）
 
@@ -21,6 +23,8 @@ const client = new OSS({
   accessKeyId: process.env.OSS_ACCESS_KEY_ID,
   accessKeySecret: process.env.OSS_ACCESS_KEY_SECRET,
   bucket: process.env.OSS_BUCKET,
+  ...(process.env.OSS_ENDPOINT ? { endpoint: process.env.OSS_ENDPOINT } : {}),
+  internal: process.env.OSS_INTERNAL === "true",
 });
 
 async function readCounters() {
