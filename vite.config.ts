@@ -3,13 +3,13 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, loadEnv, type Plugin} from 'vite';
 
-// 本地开发时模拟 /api/likes（Vercel 上由 api/likes.ts 处理）
-function likesApiDev(): Plugin {
-  let count = 0;
+// 本地开发时模拟 /api/likes 与 /api/visits（线上由 api/*.ts 处理）
+function apiDev(): Plugin {
+  const counters: Record<string, number> = {'/api/likes': 0, '/api/visits': 0};
   return {
-    name: 'dev-likes-api',
+    name: 'dev-api',
     configureServer(server) {
-      server.middlewares.use('/api/likes', (req: any, res: any) => {
+      const handler = (route: string) => (req: any, res: any) => {
         res.setHeader('Content-Type', 'application/json');
         res.setHeader('Cache-Control', 'no-store');
         if (req.method === 'POST') {
@@ -24,13 +24,16 @@ function likesApiDev(): Plugin {
             } catch {
               amount = 1;
             }
-            count += Math.max(1, Math.min(100, Math.floor(amount)));
-            res.end(JSON.stringify({count}));
+            counters[route] += Math.max(1, Math.min(100, Math.floor(amount)));
+            res.end(JSON.stringify({count: counters[route]}));
           });
           return;
         }
-        res.end(JSON.stringify({count}));
-      });
+        if (route === '/api/visits') counters[route] += 1;
+        res.end(JSON.stringify({count: counters[route]}));
+      };
+      server.middlewares.use('/api/likes', handler('/api/likes'));
+      server.middlewares.use('/api/visits', handler('/api/visits'));
     },
   };
 }
@@ -38,7 +41,7 @@ function likesApiDev(): Plugin {
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
-    plugins: [react(), tailwindcss(), likesApiDev()],
+    plugins: [react(), tailwindcss(), apiDev()],
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },

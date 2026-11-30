@@ -1,24 +1,18 @@
 import { useEffect, useState } from "react";
 import Counter from "./Counter";
 
-// 免费公开计数服务（无需后端）。换命名空间即可隔离不同站点。
-const NAMESPACE = "xiehongfei-me";
-const KEY = "visits";
-
 // 每次打开页面只请求一次；StrictMode 重复挂载时复用同一个 Promise，避免重复计数
 let pending: Promise<number> | null = null;
 
 async function fetchVisits(): Promise<number> {
   try {
-    const res = await fetch(`https://abacus.jasoncameron.dev/hit/${NAMESPACE}/${KEY}`, {
-      cache: "no-store",
-    });
+    const res = await fetch("/api/visits", { cache: "no-store" });
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
-    if (typeof data?.value === "number") return data.value;
+    if (typeof data?.count === "number") return data.count;
     throw new Error("bad payload");
   } catch {
-    // 外部服务不可用时退回本地计数，保证页面不会空着
+    // 接口不可用时退回本地计数，保证页面不会空着
     const local = Number(localStorage.getItem("local-visits") ?? "0") + 1;
     localStorage.setItem("local-visits", String(local));
     return local;
